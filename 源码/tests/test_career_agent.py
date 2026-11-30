@@ -76,7 +76,8 @@ def setup(tmp_path):
         body = json.loads(req.content)
         calls.append(deepcopy(body))
         assert req.headers['authorization'] == 'Bearer test-secret-model-key'
-        assert body['tool_choice'] == 'auto' and len(body['tools']) == 5
+        expected = 5 + bool(agent.knowledge.session(token).status()['ready_documents'])
+        assert body['tool_choice'] == 'auto' and len(body['tools']) == expected
         decision = decisions.pop(0)
         return httpx.Response(200, json=reply(decision(body) if callable(decision) else decision))
 

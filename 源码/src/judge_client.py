@@ -47,5 +47,6 @@ def import_access(directory,path,*,client_factory=None,allow_local_test=False):
     if 'session_budget_micro_cny' in meta:sponsor['session_budget_micro_cny']=meta['session_budget_micro_cny']
     sponsor['tool_calls_supported']=meta.get('tool_calls_supported',False)
     sponsor['agent_business_tools_supported']=meta.get('agent_business_tools_supported',False)
+    sponsor['agent_personal_knowledge_supported']=meta.get('agent_personal_knowledge_supported',False)
     prep.install_platform(conf,token,sponsor)
     return sponsor

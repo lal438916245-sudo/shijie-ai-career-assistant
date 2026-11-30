@@ -4,13 +4,14 @@ from career_agent_model import AgentModel
 from model_preparation import PreparationError
 from competition_workbench import WorkbenchError
 from career_agent_business import CareerBusiness
+from knowledge_http import PATHS as KNOWLEDGE_PATHS, handle as handle_knowledge
 
 
 def handle_agent(handler, workbench, kind, parsed, write):
     if kind not in {'agent-state', 'agent-run', 'agent-cancel', 'agent-configure', 'model-platform',
-                    'agent-answer-interview', 'agent-resume-apply'}:
+                    'agent-answer-interview', 'agent-resume-apply'} | KNOWLEDGE_PATHS:
         return False
-    if parsed.query or (write == (kind == 'agent-state')):
+    if kind not in KNOWLEDGE_PATHS and (parsed.query or (write == (kind == 'agent-state'))):
         raise WorkbenchError('智能体请求方法无效。')
     with handler.server.guard:
         agent = getattr(workbench, 'career_agent', None)
@@ -18,6 +19,8 @@ def handle_agent(handler, workbench, kind, parsed, write):
             agent = CareerAgent(workbench, model=AgentModel(workbench.directory.parent,preparation=handler.server.preparation),
                                 enabled=getattr(handler.server, 'session_outbound_enabled', False))
             workbench.career_agent = agent
+    if kind in KNOWLEDGE_PATHS:
+        return handle_knowledge(handler, agent, kind, parsed, write)
 
     def active(started, run_id):
         with handler.server.guard:

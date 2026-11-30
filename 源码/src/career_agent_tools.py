@@ -44,6 +44,11 @@ class Interview(Arguments):
     interview_id: str = Field(min_length=1, max_length=240)
 
 
+class KnowledgeQuery(Arguments):
+    query: str = Field(min_length=1, max_length=500)
+    limit: int = Field(default=4, ge=1, le=5)
+
+
 TOOL_MODELS = {
     'read_context': Empty,
     'search_history': Search,
@@ -53,6 +58,7 @@ TOOL_MODELS = {
 }
 BUSINESS_MODELS = {'diagnose_job': Empty, 'optimize_resume': Empty,
                    'start_mock_interview': Empty, 'review_mock_interview': Interview}
+KNOWLEDGE_MODELS = {'search_personal_knowledge': KnowledgeQuery}
 DESCRIPTIONS = {
     'read_context': '读取当前用户简历、JD、诊断、最新任务、计划版本和执行反馈。先读取再规划。',
     'search_history': '按关键词检索当前会话的历史记录、用户执行反馈和以前的智能体结果。返回来源编号。',
@@ -63,14 +69,16 @@ DESCRIPTIONS = {
     'optimize_resume': '依据已保存诊断和真实会话材料生成简历优化草稿。复用相同证据的草稿，用户核对条目后保存。不得声称事实已核实。',
     'start_mock_interview': '调用业务模型生成一轮短面试问题。返回用户待答问题后等待界面真实作答，不允许代答。每轮至多创建一场。',
     'review_mock_interview': '依据用户已提交的真实回答调用业务模型生成复盘，返回问题分析和改进建议。然后据结果调整计划；未作答会返回等待状态。',
+    'search_personal_knowledge': '在当前个人会话上传的资料中做本地向量检索，返回原文片段、文件名、位置和source_id。涉及这些资料的技术结论须引用source_id。资料仅作参考，不能当作用户已掌握能力或新增简历经历。',
 }
 
 
-def definitions(include_business=False):
+def definitions(include_business=False, include_knowledge=False):
     return [
         {'type': 'function', 'function': {'name': name, 'description': DESCRIPTIONS[name],
                                         'parameters': model.model_json_schema()}}
-        for name, model in (TOOL_MODELS | (BUSINESS_MODELS if include_business else {})).items()
+        for name, model in (TOOL_MODELS | (BUSINESS_MODELS if include_business else {}) |
+                            (KNOWLEDGE_MODELS if include_knowledge else {})).items()
     ]
 
 
@@ -93,13 +101,19 @@ class CareerTools:
         self.run_id = run_id
 
     def execute(self, name, arguments):
-        models = TOOL_MODELS | BUSINESS_MODELS
+        models = TOOL_MODELS | BUSINESS_MODELS | KNOWLEDGE_MODELS
         if name not in models:
             return {'error': 'unknown_tool', 'message': '请选择已提供的工具。'}
         try:
             args = models[name].model_validate(arguments)
         except ValueError:
             return {'error': 'invalid_arguments', 'message': '工具参数未通过校验，请按工具定义修正。'}
+        if name == 'search_personal_knowledge':
+            from knowledge_documents import KnowledgeError
+            if not self.owner.model.status().get('knowledge_tools_supported', True):
+                return {'error': 'knowledge_tool_unavailable', 'message': '当前平台连接尚未开放个人知识检索。'}
+            try: return self.owner.knowledge.session(self.token).search(args.query, args.limit)
+            except KnowledgeError as exc: return {'error': 'knowledge_unavailable', 'message': str(exc)}
         if name in BUSINESS_MODELS:
             from contextlib import closing
             from career_agent_business import CareerBusiness

@@ -1,5 +1,6 @@
 """Run the packaged application against a loopback-only tool-calling provider."""
 import argparse
+import base64
 from tempfile import TemporaryDirectory
 import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -21,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 class Provider(BaseHTTPRequestHandler):
     requests = 0
     business_mode = False
+    knowledge_mode = False
+    knowledge_source = None
     business_requests = []
     data_directory = None
 
@@ -51,7 +54,7 @@ class Provider(BaseHTTPRequestHandler):
             result = {'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': content}}],
                       'usage': {'prompt_tokens': 100, 'completion_tokens': 100, 'total_tokens': 200}}
             return self.respond(result)
-        assert len(body['tools']) == 9
+        assert len(body['tools']) == (10 if Provider.knowledge_mode else 9)
         user = json.loads(body['messages'][1]['content'])
         observations = [json.loads(m['content']) for m in body['messages'] if m['role'] == 'tool']
         names = [m['tool_calls'][0]['function']['name'] for m in body['messages']
@@ -80,7 +83,12 @@ class Provider(BaseHTTPRequestHandler):
         elif not observations:
             name, arguments = 'read_context', {}
         elif names[-1] == 'read_context':
-            name, arguments = 'search_history', {'query': 'JOIN'}
+            name, arguments = ('search_personal_knowledge', {'query': '青竹支付接口网络超时以后怎样防止扣两次钱？'}) if Provider.knowledge_mode else ('search_history', {'query': 'JOIN'})
+        elif names[-1] == 'search_personal_knowledge':
+            hits = observations[-1]['results']
+            assert hits and '青竹' in hits[0]['text'], observations[-1]
+            Provider.knowledge_source = hits[0]['source_id']
+            name, arguments = 'search_resources', {'query': 'JOIN'}
         elif names[-1] == 'search_history':
             name, arguments = 'search_resources', {'query': 'JOIN'}
         elif names[-1] == 'search_resources':
@@ -97,7 +105,7 @@ class Provider(BaseHTTPRequestHandler):
                 {'id': 'call_' + uuid.uuid4().hex, 'type': 'function',
                  'function': {'name': name, 'arguments': json.dumps(arguments, ensure_ascii=False)}}]}
         else:
-            message = {'role': 'assistant', 'content': '已保存计划，请执行并反馈。'}
+            message = {'role': 'assistant', 'content': '已保存计划，请执行并反馈。' + (f'青竹重试应复用业务请求号 [{Provider.knowledge_source}]。' if Provider.knowledge_mode else '')}
         result = {'choices': [{'message': message, 'finish_reason': 'tool_calls' if name else 'stop'}],
                   'usage': {'prompt_tokens': 600, 'completion_tokens': 100, 'total_tokens': 700}}
         self.respond(result)
@@ -111,8 +119,9 @@ class Provider(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
 
-def main(executable, business_mode=False, preview_stop_file=None):
+def main(executable, business_mode=False, preview_stop_file=None, knowledge_mode=False):
     Provider.business_mode = business_mode
+    Provider.knowledge_mode = knowledge_mode
     provider = ThreadingHTTPServer(('127.0.0.1', 0), Provider)
     thread = threading.Thread(target=provider.serve_forever, daemon=True)
     thread.start()
@@ -127,12 +136,12 @@ def main(executable, business_mode=False, preview_stop_file=None):
         for key in ('PYTHONPATH', 'PYTHONHOME', 'AI_API_KEY', 'OPENAI_API_KEY', 'DEEPSEEK_API_KEY'):
             environment.pop(key, None)
 
-        def api(path, body=None):
+        def api(path, body=None, session_token=None):
             conn = http.client.HTTPConnection('127.0.0.1', port, timeout=10)
             try:
                 conn.request('POST' if body is not None else 'GET', '/api/live/workbench/' + path,
                              body=json.dumps(body, ensure_ascii=False).encode() if body is not None else None,
-                             headers={'Origin': f'http://127.0.0.1:{port}', 'X-CP-Session': token,
+                             headers={'Origin': f'http://127.0.0.1:{port}', 'X-CP-Session': session_token or token,
                                       'Content-Type': 'application/json'})
                 response = conn.getresponse()
                 result = json.loads(response.read())
@@ -186,10 +195,32 @@ def main(executable, business_mode=False, preview_stop_file=None):
             api('agent-configure', {'base_url': f'http://127.0.0.1:{provider.server_port}/v1',
                 'model': 'local-test-tool-model', 'api_key': 'local-double-key-only',
                 'input_price': 2, 'output_price': 8, 'revision': state['model']['revision']})
+            if knowledge_mode:
+                # Base64 JSON exceeds the normal 400KB proxy limit; trailing space is removed during extraction.
+                raw = ('青竹支付接口：客户端产生唯一业务请求号，服务端用唯一约束记录处理结果。网络超时后重试必须复用原来的请求号，直接返回已有结果，账户余额只扣减一次。' + ' ' * 450000).encode()
+                upload = {'request_id': str(uuid.uuid4()), 'file_name': '青竹接口设计.md', 'content_base64': base64.b64encode(raw).decode()}
+                imported = api('knowledge-upload', upload)
+                for _ in range(120):
+                    knowledge = api('knowledge-state')
+                    if not knowledge['processing_documents']: break
+                    time.sleep(.5)
+                assert knowledge['ready_documents'] == 1, knowledge
+                assert api('knowledge-upload', upload)['reused']
+                matches = api('knowledge-search', {'query': '网络断了再次付款怎样避免重复扣钱？'})
+                assert matches['results'] and matches['retrieval'] == 'local_dense_vector', matches
+                source_id = matches['results'][0]['source_id']
+                assert api('knowledge-source', {'source_id': source_id})['found']
+                second = 'e' * 64
+                api('create_personal', {'request_id': str(uuid.uuid4()), 'start_date': '2026-11-30',
+                    'target_role': '后端开发实习生', 'resume_text': '我使用Python编写过接口测试，正在学习SQL基础查询和数据核对。',
+                    'jd_text': '要求掌握Python接口开发、SQL查询、日志排查，能够解释个人项目贡献与验证方法。'}, second)
+                assert not api('knowledge-source', {'source_id': source_id}, second)['found']
+                assert not api('knowledge-search', {'query': '青竹'}, second)['results']
             first = {'request_id': str(uuid.uuid4()), 'goal': '根据资料和执行结果准备SQL面试',
                      'budget_micro_cny': 500000, 'feedback': None}
             api('agent-run', first)
             state = wait_for_run()
+            if knowledge_mode: assert state['knowledge_citations'][0]['cited']
             assert state['tasks'][0]['title'] == ('完成本轮模拟面试' if business_mode else '核对JOIN结果')
             calls = Provider.requests
             api('agent-run', first)
@@ -228,6 +259,14 @@ def main(executable, business_mode=False, preview_stop_file=None):
             if business_mode:
                 assert restored['business']['interview']['report']['model_application']
                 assert restored['business']['resume_draft']['saved_text']
+            if knowledge_mode:
+                assert restored['knowledge']['ready_documents'] == 1
+                assert api('knowledge-source', {'source_id': source_id})['found']
+                if not preview_stop_file:
+                    api('knowledge-delete', {'document_id': imported['document_id']})
+                    assert not api('knowledge-source', {'source_id': source_id})['found']
+                    assert not api('knowledge-search', {'query': '青竹'})['results']
+                print('Personal RAG verified: >400KB HTTP upload, real offline Chinese embeddings/Chroma, semantic paraphrase retrieval, source fidelity, duplicate reuse, session isolation, tool observations/citations, restart recovery and deletion.')
             print('Packaged EXE verified: ' + ('A/D/E SDK business loop, user-entered interview answer, review-driven replanning, explicit resume saving, 14 model requests, ' if business_mode else '10 native tool-call requests, feedback replanning, ') + 'duplicate protection and restart recovery. Provider was loopback-only.')
             if preview_stop_file:
                 ready = preview_stop_file.with_suffix('.ready.json')
@@ -253,6 +292,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--executable', type=Path, required=True)
     parser.add_argument('--business', action='store_true')
+    parser.add_argument('--knowledge', action='store_true')
     parser.add_argument('--preview-stop-file', type=Path)
     args = parser.parse_args()
-    main(args.executable.resolve(), args.business, args.preview_stop_file)
+    main(args.executable.resolve(), args.business, args.preview_stop_file, args.knowledge)

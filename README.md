@@ -4,6 +4,8 @@
 
 2026-11-26 新增求职准备智能体。模型通过原生 Function Calling 选择工具，读取当前资料、检索历史记录和本地学习资源、核对简历引用并保存任务计划。提交完成结果或受阻原因后，会自动启动新一轮规划，结合工具返回结果调整待办任务。
 
+2026-11-30 新增个人知识库 RAG：上传资料后自动解析、保留原文位置分块、用本地中文向量模型编码并存入 Chroma。智能体可自主检索当前求职会话的资料，将返回的原文作为参考并引用来源。详见 [个人知识库使用与实现](docs/personal-knowledge.md)。
+
 ## 界面截图
 
 ### 首页
@@ -40,7 +42,7 @@ Windows 运行包双击 [一键启动.cmd](一键启动.cmd)，在「开始动�
 
 点击「开始自主准备」后，模型按目标选择工具。默认目标会推进岗位诊断、简历草稿与面试提问。在面板中填写「我的回答」并点击「提交回答，复盘并继续」，智能体会保存用户原话、调用面试复盘，再依据复盘更新任务。简历草稿展示原文、修改依据及整稿预览，用户选择条目后点击「已核对，保存此版简历」。
 
-九个工具包括 `read_context`、`search_history`、`search_resources`、`check_resume_quotes`、`save_plan`，以及 `diagnose_job`、`optimize_resume`、`start_mock_interview`、`review_mock_interview`。业务适配器见 [career_agent_business.py](源码/src/career_agent_business.py)。它复用原有预览、费用预占、一次派发、结果校验和回执恢复流程。业务请求计入智能体本轮预算，并继续受原会话与平台额度约束。相同目标已有结果时复用；结果未知或校验失败时保留原回执，不自动重发。
+原有九个工具包括 `read_context`、`search_history`、`search_resources`、`check_resume_quotes`、`save_plan`，以及 `diagnose_job`、`optimize_resume`、`start_mock_interview`、`review_mock_interview`。上传资料就绪后增加第十个工具 `search_personal_knowledge`。业务适配器见 [career_agent_business.py](源码/src/career_agent_business.py)。它复用原有预览、费用预占、一次派发、结果校验和回执恢复流程。业务请求计入智能体本轮预算，并继续受原会话与平台额度约束。相同目标已有结果时复用；结果未知或校验失败时保留原回执，不自动重发。
 
 历史检索限定当前会话，资源工具查询本地目录并返回参考链接。学习练习等待用户执行反馈，面试回答只能来自用户界面输入。A/E结果在用户委托下通过程序校验后自动保存，记录标明 `review_actor=career_agent`；简历修改由用户核对后保存。已完成任务保留，服务中断后保留任务、业务结果及未知费用预占。
 
@@ -50,6 +52,7 @@ Windows 运行包双击 [一键启动.cmd](一键启动.cmd)，在「开始动�
 
 ```powershell
 python -m pip install -r "源码/requirements-build.lock"
+python "源码/scripts/prepare_knowledge_model.py"
 python "源码/scripts/delivery_launcher.py" start --allow-real-calls --data-dir ".local-demo"
 ```
 
@@ -70,12 +73,15 @@ python "源码/scripts/delivery_launcher.py" serve --offline-verification --data
 | --- | --- | --- |
 | Web 界面 | React、TypeScript、Vite、Radix UI | [源码/ui-prototype](源码/ui-prototype) |
 | 工作流与会话 | Python、SQLite、Pydantic、OpenAI 兼容 SDK | [源码/src](源码/src) |
+| 个人知识库 RAG | FastEmbed、BGE-small-zh-v1.5、ONNX Runtime CPU、Chroma、pypdf | [知识库实现](源码/src/personal_knowledge.py) |
 | 模型网关 | Python、HTTPX、PostgreSQL | [源码/deploy/judge-gateway](源码/deploy/judge-gateway) |
 | 本地样例 | 虚构简历、JD 与案例回放 | [评委测试资料](评委测试资料)、[源码/seed](源码/seed) |
 
 代码以 [MIT 许可证](LICENSE) 发布。依赖许可见 [第三方许可](第三方许可)。
 
 ## 智能体验证
+
+2026-11-30新增7项知识库回归通过（连同原有20项共27项），Windows包及浏览器验证文件上传、自动解析/向量化、语义检索、原文引用、更新去重、删除和会话隔离。平台内置DeepSeek使用合成笔记完成自主检索、引用独有字段和值、保存任务，共4次模型请求，记账0.033660元；原42次账本保留。新增前端接口测试与生产构建通过。个人知识库详见[实现与验证说明](docs/personal-knowledge.md)。
 
 20 项后端回归覆盖原智能体与统一配置能力，以及 A/D/E SDK 业务闭环、真实作答入口、复盘后必须更新计划、用户确认保存简历、相同结果复用、未知响应不重发、同轮预算和 HTTP 并发保护。Windows EXE 使用本机 HTTP 模型替身完成两轮业务执行、14 次模型请求、用户核对保存、重复保护和重启恢复；浏览器实际操作验证生成、作答续接和保存，未发现控制台错误。
 
@@ -86,6 +92,8 @@ python "源码/scripts/delivery_launcher.py" serve --offline-verification --data
 ```powershell
 python -m pytest "源码/tests/test_career_agent.py" "源码/tests/test_unified_model.py" "源码/tests/test_career_agent_business.py" -q
 python "源码/tests/verify_agent_delivery.py" --executable "ShijieAgent.exe" --business
+python -m pytest "源码/tests/test_personal_knowledge.py" -q
+python "源码/tests/verify_agent_delivery.py" --executable "ShijieAgent.exe" --knowledge
 ```
 
 本次前端全量回归 150 项通过，3 项依赖的旧版 `scenario_01`、`scenario_02`、`scenario_03` 案例源文件缺失。新增接口回归和生产构建已通过。

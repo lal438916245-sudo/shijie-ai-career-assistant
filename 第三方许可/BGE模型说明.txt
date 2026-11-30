@@ -1,0 +1,4 @@
+BAAI/bge-small-zh-v1.5 (MIT)
+ONNX distribution: https://huggingface.co/Qdrant/bge-small-zh-v1.5
+Original model: https://huggingface.co/BAAI/bge-small-zh-v1.5
+本地权重由 prepare_knowledge_model.py 准备，manifest包含文件校验值。

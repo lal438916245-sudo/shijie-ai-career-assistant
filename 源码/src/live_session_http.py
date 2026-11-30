@@ -161,12 +161,12 @@ class LocalWorkflowHandler(BaseHTTPRequestHandler):
             raise AdapterError("会话身份无效")
         return value
 
-    def body(self):
+    def body(self, limit=_MAX_BODY):
         if self.headers.get_content_type() != "application/json":
             raise AdapterError("需要 JSON 请求")
         try:
             length = int(self.headers.get("Content-Length", "-1"))
-            if length < 0 or length > _MAX_BODY:
+            if length < 0 or length > limit:
                 raise ValueError()
         except ValueError:
             raise AdapterError("请求长度无效") from None

@@ -49,3 +49,7 @@ node_modules/
 dist/
 *.tsbuildinfo
 *.log
+/embedding_models/
+/源码/embedding_models/
+/personal-knowledge/
+/源码/personal-knowledge/

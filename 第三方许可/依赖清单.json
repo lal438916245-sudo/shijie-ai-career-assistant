@@ -1,221 +1,5 @@
 [
   {
-    "name": "altgraph",
-    "version": "0.17.5",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "annotated-types",
-    "version": "0.8.0",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "anyio",
-    "version": "4.16.0",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "certifi",
-    "version": "2026.10.23",
-    "license": "MPL-2.0",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "colorama",
-    "version": "0.4.6",
-    "license": "",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "distro",
-    "version": "1.9.0",
-    "license": "Apache License, Version 2.0",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "h11",
-    "version": "0.16.0",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "httpcore",
-    "version": "1.0.9",
-    "license": "BSD-3-Clause",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "httpx",
-    "version": "0.28.1",
-    "license": "BSD-3-Clause",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "idna",
-    "version": "3.20",
-    "license": "BSD-3-Clause",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "iniconfig",
-    "version": "2.3.1",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "jiter",
-    "version": "0.19.0",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "numpy",
-    "version": "2.5.4",
-    "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "openai",
-    "version": "2.54.0",
-    "license": "Apache-2.0",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "packaging",
-    "version": "26.3",
-    "license": "Apache-2.0 OR BSD-2-Clause",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "pandas",
-    "version": "2.2.3",
-    "license": "BSD 3-Clause License\n\nCopyright (c) 2008-2011, AQR Capital Management, LLC, Lambda Foundry, Inc. and PyData Development Team\nAll rights reserved.\n\nCopyright (c) 2011-2023, Open source contributors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this\n  list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in the documentation\n  and/or other materials provided with the distribution.\n\n* Neither the name of the copyright holder nor the names of its\n  contributors may be used to endorse or promote products derived from\n  this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "pefile",
-    "version": "2023.2.7",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "pip",
-    "version": "25.1.1",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "pluggy",
-    "version": "1.7.0",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "psycopg",
-    "version": "3.3.9",
-    "license": "LGPL-3.0-only",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "psycopg-binary",
-    "version": "3.3.9",
-    "license": "LGPL-3.0-only",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "pydantic",
-    "version": "2.10.3",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "pydantic_core",
-    "version": "2.27.1",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "pyinstaller",
-    "version": "6.16.0",
-    "license": "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "pyinstaller-hooks-contrib",
-    "version": "2026.10",
-    "license": "",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "pytest",
-    "version": "8.3.4",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "python-dateutil",
-    "version": "4.0.0",
-    "license": "BSD-3-Clause",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "python-dotenv",
-    "version": "1.0.1",
-    "license": "BSD-3-Clause",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "pytz",
-    "version": "2026.6",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "pywin32-ctypes",
-    "version": "0.2.3",
-    "license": "BSD-3-Clause",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "setuptools",
-    "version": "84.2.1",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "sniffio",
-    "version": "1.3.1",
-    "license": "MIT OR Apache-2.0",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "tabulate",
-    "version": "0.9.0",
-    "license": "MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "tqdm",
-    "version": "4.70.1",
-    "license": "MPL-2.0 AND MIT",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "typing_extensions",
-    "version": "4.16.0",
-    "license": "PSF-2.0",
-    "kind": "python-build-environment"
-  },
-  {
-    "name": "tzdata",
-    "version": "2026.6",
-    "license": "Apache-2.0",
-    "kind": "python-build-environment"
-  },
-  {
     "name": "@floating-ui/core",
     "version": "1.8.0",
     "license": "MIT",
@@ -736,5 +520,701 @@
     "version": "1.1.3",
     "license": "MIT",
     "kind": "frontend-production-dependency"
+  },
+  {
+    "name": "aiohappyeyeballs",
+    "version": "2.7.1",
+    "license": "PSF-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "aiohttp",
+    "version": "3.14.5",
+    "license": "Apache-2.0 AND MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "aiohttp-retry",
+    "version": "2.9.1",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "aiosignal",
+    "version": "1.4.0",
+    "license": "Apache 2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "altgraph",
+    "version": "0.17.5",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "anyio",
+    "version": "4.16.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "attrs",
+    "version": "26.1.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "bcrypt",
+    "version": "5.0.0",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "build",
+    "version": "1.6.1",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "certifi",
+    "version": "2026.11.20",
+    "license": "MPL-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1",
+    "license": "MIT-0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "charset-normalizer",
+    "version": "3.5.3",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "chromadb",
+    "version": "1.5.9",
+    "license": "",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "click",
+    "version": "8.5.1",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "colorama",
+    "version": "0.4.6",
+    "license": "",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "cryptography",
+    "version": "50.0.2",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "distro",
+    "version": "1.9.0",
+    "license": "Apache License, Version 2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "durationpy",
+    "version": "0.12",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "fastembed",
+    "version": "0.9.1",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "filelock",
+    "version": "4.3.2",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "flatbuffers",
+    "version": "25.12.19",
+    "license": "Apache 2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "frozenlist",
+    "version": "1.8.0",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "fsspec",
+    "version": "2026.9.0",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "googleapis-common-protos",
+    "version": "1.76.0",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "google-auth",
+    "version": "2.63.1",
+    "license": "Apache 2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "grpcio",
+    "version": "1.85.4",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "hf-xet",
+    "version": "1.8.0",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "httpcore2",
+    "version": "2.16.2",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "httptools",
+    "version": "0.9.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "httpx",
+    "version": "0.28.1",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "httpx2",
+    "version": "2.16.2",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "huggingface_hub",
+    "version": "1.33.0",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "idna",
+    "version": "3.20",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "importlib_resources",
+    "version": "7.1.0",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "jiter",
+    "version": "0.19.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "kubernetes",
+    "version": "34.1.0",
+    "license": "Apache License Version 2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "loguru",
+    "version": "0.7.3",
+    "license": "",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "markdown-it-py",
+    "version": "4.3.0",
+    "license": "",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "mdurl",
+    "version": "0.1.2",
+    "license": "",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "mmh3",
+    "version": "5.3.1",
+    "license": "MIT License\n\nCopyright (c) 2011-2026 Hajime Senuma\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "multidict",
+    "version": "7.2.1",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "numpy",
+    "version": "2.5.4",
+    "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "oauthlib",
+    "version": "4.0.1",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "onnxruntime",
+    "version": "1.32.0",
+    "license": "MIT License",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "openai",
+    "version": "2.54.0",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "opentelemetry-api",
+    "version": "1.45.2",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "opentelemetry-exporter-otlp-common",
+    "version": "0.66b2",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "opentelemetry-exporter-otlp-proto-common",
+    "version": "1.45.2",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "opentelemetry-exporter-otlp-proto-grpc",
+    "version": "1.45.2",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "opentelemetry-proto",
+    "version": "1.45.2",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "opentelemetry-sdk",
+    "version": "1.45.2",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "opentelemetry-semantic-conventions",
+    "version": "0.66b2",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "orjson",
+    "version": "3.13.0",
+    "license": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "overrides",
+    "version": "7.7.0",
+    "license": "Apache License, Version 2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "packaging",
+    "version": "26.4",
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pandas",
+    "version": "2.2.3",
+    "license": "BSD 3-Clause License\n\nCopyright (c) 2008-2011, AQR Capital Management, LLC, Lambda Foundry, Inc. and PyData Development Team\nAll rights reserved.\n\nCopyright (c) 2011-2023, Open source contributors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this\n  list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in the documentation\n  and/or other materials provided with the distribution.\n\n* Neither the name of the copyright holder nor the names of its\n  contributors may be used to endorse or promote products derived from\n  this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pefile",
+    "version": "2024.8.26",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pillow",
+    "version": "13.0.0",
+    "license": "MIT-CMU",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pip",
+    "version": "25.2",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "propcache",
+    "version": "0.5.4",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "protobuf",
+    "version": "7.36.2",
+    "license": "3-Clause BSD License",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "psycopg",
+    "version": "3.3.9",
+    "license": "LGPL-3.0-only",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "psycopg-binary",
+    "version": "3.3.9",
+    "license": "LGPL-3.0-only",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pyasn1",
+    "version": "0.6.5",
+    "license": "BSD-2-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pyasn1_modules",
+    "version": "0.4.2",
+    "license": "BSD",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pybase64",
+    "version": "1.5.2",
+    "license": "BSD-2-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pycparser",
+    "version": "3.12",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.10.3",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.27.1",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pydantic-settings",
+    "version": "2.10.1",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0",
+    "license": "BSD-2-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pyinstaller",
+    "version": "6.22.3",
+    "license": "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pyinstaller-hooks-contrib",
+    "version": "2026.10",
+    "license": "",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pypdf",
+    "version": "7.2.0",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "PyPika",
+    "version": "0.51.1",
+    "license": "Apache License Version 2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pyproject_hooks",
+    "version": "1.3.3",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pytest",
+    "version": "8.3.4",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "python-dateutil",
+    "version": "4.0.0",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "python-dotenv",
+    "version": "1.0.1",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pytz",
+    "version": "2026.6",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "pywin32-ctypes",
+    "version": "0.2.3",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "PyYAML",
+    "version": "6.0.4",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "py_rust_stemmers",
+    "version": "0.1.8",
+    "license": "",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "referencing",
+    "version": "0.37.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "requests",
+    "version": "2.34.2",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "requests-oauthlib",
+    "version": "2.0.0",
+    "license": "ISC",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "rich",
+    "version": "15.0.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "setuptools",
+    "version": "84.2.1",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "shellingham",
+    "version": "1.5.4",
+    "license": "ISC License",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "six",
+    "version": "1.17.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "sniffio",
+    "version": "1.3.1",
+    "license": "MIT OR Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "tabulate",
+    "version": "0.10.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "tenacity",
+    "version": "9.2.1",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "tokenizers",
+    "version": "0.23.3",
+    "license": "",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "tqdm",
+    "version": "4.70.1",
+    "license": "MPL-2.0 AND MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "truststore",
+    "version": "0.10.5",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "typer",
+    "version": "0.29.3",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "license": "PSF-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "tzdata",
+    "version": "2026.6",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "urllib3",
+    "version": "2.3.0",
+    "license": "",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.55.0",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "watchfiles",
+    "version": "1.3.0",
+    "license": "MIT",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "websockets",
+    "version": "17.4",
+    "license": "BSD-3-Clause",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "websocket-client",
+    "version": "1.9.2",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "win32_setctime",
+    "version": "1.2.1",
+    "license": "MIT license",
+    "kind": "python-build-environment"
+  },
+  {
+    "name": "yarl",
+    "version": "1.25.1",
+    "license": "Apache-2.0",
+    "kind": "python-build-environment"
   }
 ]

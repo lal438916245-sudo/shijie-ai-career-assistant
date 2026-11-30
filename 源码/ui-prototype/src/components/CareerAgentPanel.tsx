@@ -5,12 +5,13 @@ import {Input} from './ui/input'
 import {Textarea} from './ui/textarea'
 import {agentRequest} from '@/lib/career-agent-api.mjs'
 import CareerAgentBusiness from './CareerAgentBusiness'
+import PersonalKnowledgePanel from './PersonalKnowledgePanel'
 import './career-agent.css'
 
 type Task = {task_id: string; title: string; action: string; success_criteria: string; status: string; result: string}
 type Run = {run_id: string; status: string; summary: string; error: string; held_micro_cny: number}
 type State = {
-  enabled: boolean; plan_version: number; rationale: string; tasks: Task[]; runs: Run[]; business: any
+  enabled: boolean; plan_version: number; rationale: string; tasks: Task[]; runs: Run[]; business: any; knowledge: any; knowledge_citations: any[]
   events: {seq: number; kind: string; content: any}[]
   model: {configured: boolean; revision: number; base_url: string; model: string; input_price: number | null; output_price: number | null; source: string; platform_available: boolean; user_key_saved: boolean; tools_supported: boolean; business_tools_supported: boolean}
 }
@@ -24,6 +25,7 @@ const tools: Record<string, string> = {
   search_resources: '检索学习资源目录', check_resume_quotes: '核对简历原文', save_plan: '保存任务计划',
   diagnose_job: '执行岗位诊断', optimize_resume: '生成简历优化草稿',
   start_mock_interview: '生成模拟面试问题', review_mock_interview: '复盘真实面试回答',
+  search_personal_knowledge: '检索个人知识库',
 }
 
 export default function CareerAgentPanel({token, onModelChange}: {token: string; onModelChange: () => Promise<void>}) {
@@ -178,6 +180,8 @@ export default function CareerAgentPanel({token, onModelChange}: {token: string;
       {!data.enabled && <p role="status">当前处于离线模式，请通过“智能体启动.cmd”进入联网智能体。</p>}
       {data.model.configured&&!data.model.tools_supported&&<p role="status">平台网关的智能体连接待升级。可先使用诊断、简历和面试，或填写自己的API用于全部功能。</p>}
       {data.model.tools_supported&&!data.model.business_tools_supported&&<p role="status">当前连接可规划任务，业务工具需要更新平台连接。重新启动后读取最新能力，或使用自己的API。</p>}
+      <PersonalKnowledgePanel token={token} initial={data.knowledge} citations={data.knowledge_citations}
+        running={running} onChange={knowledge => setData(old => old ? {...old, knowledge} : old)}/>
       <label>本轮目标<Textarea value={goal} maxLength={1800} disabled={running} onChange={e => setGoal(e.target.value)}/></label>
       <div className="agent-run-controls">
         <label>本轮费用上限（元）<Input type="number" min="0.01" max="2" step="0.01" value={budget} disabled={running} onChange={e => setBudget(e.target.value)}/></label>
