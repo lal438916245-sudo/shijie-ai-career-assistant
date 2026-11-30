@@ -1,4 +1,4 @@
-import {ArrowRight, BookOpen, Check, Compass, FileCheck2, MessageSquareText, Target} from 'lucide-react'
+import {ArrowRight, BookOpen,  Compass, FileCheck2, MessageSquareText, Target} from 'lucide-react'
 import {Button} from './ui/button'
 import {Card} from './ui/card'
 import type {View} from '@/lib/routes.mjs'
@@ -96,8 +96,7 @@ export default function WorkbenchOverview({data,label,records,recordsReady,date,
    <div className="wb-home-metrics"><div><span>已提交答卷</span><strong>{recordsReady?`${model.answers} 份`:'读取中'}</strong><small>日周考核与专题复测合并统计</small></div>
     <div><span>已有有效分项的专题</span><strong>{verified} / {data.capabilities?.length??0}</strong><small>依据本会话保存的考核与复测</small></div>
     <div><span>{data.personal_input?'达到当前掌握规则':'达到演示掌握规则'}</span><strong>{mastered} 项</strong><small>需要独立题面的通过证据</small></div></div>
-   <div className="wb-home-growth-footer"><span><Check size={14}/> {data.personal_input?'本会话验证状态；模型反馈不等于独立验证的学习成效':'固定演示状态，不代表真实学习成效'}</span><Button variant="ghost" disabled={blocked} onClick={()=>onNavigate('records')}>查看全部成长记录<ArrowRight size={14}/></Button></div>
+   <div className="wb-home-growth-footer"><Button variant="ghost" disabled={blocked} onClick={()=>onNavigate('records')}>查看全部成长记录<ArrowRight size={14}/></Button></div>
   </Card>}
-  <details className="wb-binding-details"><summary>赛后路线图 · 不属于当前交付功能</summary><p>F 智能审查：保留实验实现和历史回执，引用与审查质量仍待完善。自定义每日学习时间：保留早期实现，待完善时间重排与质量验证。比赛版固定每天60分钟，支持进度、日期和暂缓调整。</p></details>
  </div>
 }

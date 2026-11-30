@@ -4,8 +4,8 @@ import {Input} from './ui/input'
 import {Textarea} from './ui/textarea'
 import {fileBase64, knowledgeRequest} from '@/lib/knowledge-api.mjs'
 
-const phases: Record<string, string> = {queued: '等待导入', parsing: '解析正文', preparing_model: '准备本地向量模型',
-  embedding: '向量化中', indexing: '保存索引', ready: '已就绪', failed: '导入失败', interrupted: '导入曾中断',
+const phases: Record<string, string> = {queued: '等待导入', parsing: '读取文件', preparing_model: '准备中',
+  embedding: '处理内容', indexing: '保存资料', ready: '已就绪', failed: '导入失败', interrupted: '导入曾中断',
   deleting: '正在删除', delete_failed: '删除待完成'}
 
 export default function PersonalKnowledgePanel({token, initial, citations, running, onChange}: {
@@ -51,7 +51,7 @@ export default function PersonalKnowledgePanel({token, initial, citations, runni
       const content = await fileBase64(selected)
       const result = await action('knowledge-upload', {request_id: crypto.randomUUID(), file_name: selected.name, content_base64: content})
       if (result) {
-        setNotice(result.reused ? '相同内容已存在，已复用原资料。' : '资料已接收，正在自动解析和向量化。')
+        setNotice(result.reused ? '相同内容已存在，已复用原资料。' : '资料已接收，正在处理。')
         if (pasted) {setText(''); setTitle('')}
         else {setFile(null); if (input.current) input.current.value = ''}
       }
@@ -65,15 +65,15 @@ export default function PersonalKnowledgePanel({token, initial, citations, runni
 
   return <section className="agent-knowledge">
     <h3>个人知识库</h3>
-    <p>当前求职准备专用 · 已就绪 {data?.ready_documents ?? 0} 份 · {data?.total_chunks ?? 0} 个片段</p>
-    <p className="wb-muted">导入与向量化在本机完成。智能体使用资料时，检索到的相关片段会发送给当前配置的对话模型。</p>
+    <p>已添加 {data?.documents?.length ?? 0} 份资料 · {data?.ready_documents ?? 0} 份可用</p>
+    <p className="wb-muted">资料保存在本机，使用时将相关片段发送给当前 AI。</p>
     {error && <p role="alert" className="multi-error">{error}</p>}
     {notice && <p role="status">{notice}</p>}
     <details open={!data?.documents?.length}>
       <summary>添加资料</summary>
       <label>选择资料文件<Input ref={input} type="file" accept=".txt,.md,.pdf,.docx" disabled={busy || running}
         onChange={e => setFile(e.target.files?.[0] ?? null)}/></label>
-      <p className="wb-muted">支持 TXT、Markdown、DOCX、文字型 PDF，单个最多8 MB。扫描件需先做OCR。同名文件更新版本，重复内容会复用。</p>
+      <p className="wb-muted">支持 TXT、Markdown、DOCX、文字型 PDF，单个最多8 MB。扫描件需先做OCR。</p>
       <Button disabled={busy || running || !file} onClick={() => file && upload(file)}>上传并自动入库</Button>
       <details><summary>也可以粘贴文字</summary>
         <label>资料标题<Input value={title} maxLength={150} disabled={busy || running} onChange={e => setTitle(e.target.value)}/></label>
@@ -82,7 +82,7 @@ export default function PersonalKnowledgePanel({token, initial, citations, runni
       </details>
     </details>
     {data?.documents?.map((doc: any) => <article className="knowledge-document" key={doc.document_id}>
-      <div><strong>{doc.file_name}</strong><span>第{doc.revision}版 · {phases[doc.status] ?? doc.status}{doc.status === 'ready' ? ` · ${doc.chunk_count}段` : ''}</span></div>
+      <div><strong>{doc.file_name}</strong><span>第{doc.revision}版 · {phases[doc.status] ?? doc.status}</span></div>
       {doc.error && <p>{doc.error}</p>}{doc.warnings?.map((warning: string) => <p key={warning}>{warning}</p>)}
       <div className="multi-actions">
         {['failed', 'interrupted'].includes(doc.status) && <Button variant="outline" disabled={busy || running}
@@ -100,7 +100,7 @@ export default function PersonalKnowledgePanel({token, initial, citations, runni
         if (value) setMatches(value)
       }}>检索资料片段</Button>
     </div>}
-    {matches && <section><h4>检索结果</h4><p>{matches.notice}</p>
+    {matches && <section><h4>检索结果</h4>{!matches.results.length && <p>未找到相关资料，请换个问题试试。</p>}
       {matches.results.map((item: any) => <article className="knowledge-hit" key={item.source_id}>
         <strong>{item.file_name} · {item.location}</strong><p className="agent-preserve">{item.text}</p>
         <Button variant="ghost" disabled={busy} onClick={() => openSource(item.source_id)}>查看原文位置</Button>
@@ -109,7 +109,7 @@ export default function PersonalKnowledgePanel({token, initial, citations, runni
     {citations?.length > 0 && <details><summary>智能体本轮检索资料 · {citations.length}处</summary>
       {citations.map(item => <article className="knowledge-hit" key={item.source_id}>
         <strong>{item.file_name} · {item.location} · {item.cited ? '回答已引用' : '检索到的片段'}</strong>
-        <p className="agent-preserve">{item.text}</p><small className="agent-preserve">{item.source_id}</small>
+        <p className="agent-preserve">{item.text}</p>
         <Button variant="ghost" disabled={busy} onClick={() => openSource(item.source_id)}>查看引用原文</Button>
       </article>)}
     </details>}

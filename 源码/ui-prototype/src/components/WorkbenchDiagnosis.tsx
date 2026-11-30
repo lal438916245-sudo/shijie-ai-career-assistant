@@ -154,7 +154,6 @@ export default function WorkbenchDiagnosis({candidate, position, audit, busy, re
           <span className="micro-label">A · DIAGNOSIS</span>
           <h2>诊断结论</h2>
           <div className="wbd-score"><strong>{audit.match_score}<small> / 100</small></strong><span>{personal?'岗位匹配参考':'固定匹配参考'}</span></div>
-          <p className="wb-muted">范围：简历材料与岗位要求的匹配。考核与复测的结果见成长状态。</p>
           <dl>
             <div><dt>简历已提供的基础</dt><dd>{strengths.map(({row}) => row.label).join('、') || '暂无充分的简历证据。'}</dd></div>
             <div><dt>优先验证</dt><dd>{priorities.map(({row}) => row.label).join('、') || '暂无标为高优先级的条目。'}</dd></div>

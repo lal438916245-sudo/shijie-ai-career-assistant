@@ -6,7 +6,6 @@ import {Textarea} from './ui/textarea'
 import {agentRequest} from '@/lib/career-agent-api.mjs'
 import CareerAgentBusiness from './CareerAgentBusiness'
 import PersonalKnowledgePanel from './PersonalKnowledgePanel'
-import ReActTrace from './ReActTrace'
 import './career-agent.css'
 
 type Task = {task_id: string; title: string; action: string; success_criteria: string; status: string; result: string}
@@ -21,13 +20,7 @@ const statuses: Record<string, string> = {
   completed: '已完成', pending: '待执行', blocked: '遇到阻碍', failed: '执行中断',
   limit_reached: '达到本轮上限', cancelled: '已停止', interrupted: '服务曾中断',
 }
-const tools: Record<string, string> = {
-  read_context: '读取求职资料与任务', search_history: '检索历史记录',
-  search_resources: '检索学习资源目录', check_resume_quotes: '核对简历原文', save_plan: '保存任务计划',
-  diagnose_job: '执行岗位诊断', optimize_resume: '生成简历优化草稿',
-  start_mock_interview: '生成模拟面试问题', review_mock_interview: '复盘真实面试回答',
-  search_personal_knowledge: '检索个人知识库',
-}
+
 
 export default function CareerAgentPanel({token, onModelChange}: {token: string; onModelChange: () => Promise<void>}) {
   const [data, setData] = useState<State | null>(null)
@@ -160,7 +153,7 @@ export default function CareerAgentPanel({token, onModelChange}: {token: string;
 
   return <Card className="multi-card career-agent">
     <h2>求职准备智能体</h2>
-    <p>通过 ReAct 循环调用业务工具与个人知识库，复核每一步的真实执行结果，再调整行动和后续任务。</p>
+    <p>结合简历和目标岗位，安排诊断、简历优化与面试练习。</p>
     {error && <p role="alert" className="multi-error">{error}</p>}
     {!data ? <p role="status">正在读取智能体状态…</p> : <>
       <h3>全平台模型连接</h3>
@@ -174,14 +167,14 @@ export default function CareerAgentPanel({token, onModelChange}: {token: string;
           <label>每百万输入 token 单价（元）<Input type="number" min="0.001" step="any" value={config.input_price} onChange={e => setConfig({...config, input_price: e.target.value})}/></label>
           <label>每百万输出 token 单价（元）<Input type="number" min="0.001" step="any" value={config.output_price} onChange={e => setConfig({...config, output_price: e.target.value})}/></label>
         </div>
-        <p className="wb-muted">密钥由当前 Windows 用户加密保存在本机。运行时发送本次资料及所选历史记录，费用按填写的单价预占。</p>
+        <p className="wb-muted">配置用于所有 AI 功能，费用按填写的单价计算。</p>
         <Button variant="outline" disabled={busy || running} onClick={configure}>保存并用于所有功能</Button>
       </details>
       {data.model.source==='user'&&<Button variant="outline" disabled={busy||running||!data.model.platform_available} onClick={usePlatform}>恢复平台内置API</Button>}
       {!data.enabled && <p role="status">当前处于离线模式，请通过“智能体启动.cmd”进入联网智能体。</p>}
       {data.model.configured&&!data.model.tools_supported&&<p role="status">平台网关的智能体连接待升级。可先使用诊断、简历和面试，或填写自己的API用于全部功能。</p>}
       {data.model.tools_supported&&!data.model.business_tools_supported&&<p role="status">当前连接可规划任务，业务工具需要更新平台连接。重新启动后读取最新能力，或使用自己的API。</p>}
-      {data.model.configured&&!data.model.react_supported&&<p role="status">当前平台连接尚未开放ReAct协议，请重新启动读取最新能力，或使用自己的API。</p>}
+      {data.model.configured&&!data.model.react_supported&&<p role="status">智能体连接尚未就绪，请重新启动或使用自己的API。</p>}
       <PersonalKnowledgePanel token={token} initial={data.knowledge} citations={data.knowledge_citations}
         running={running} onChange={knowledge => setData(old => old ? {...old, knowledge} : old)}/>
       <label>本轮目标<Textarea value={goal} maxLength={1800} disabled={running} onChange={e => setGoal(e.target.value)}/></label>
@@ -195,7 +188,6 @@ export default function CareerAgentPanel({token, onModelChange}: {token: string;
         {latest.error && <p role="alert">{latest.error}</p>}
         {latest.summary && <p className="agent-preserve">{latest.summary}</p>}
       </section>}
-      <ReActTrace trace={data.react?.trace ?? []} runId={latest?.run_id} toolNames={tools}/>
       <CareerAgentBusiness business={data.business} disabled={busy || running} onAnswer={answerInterview} onSave={saveResume}/>
       {data.tasks.length > 0 && <section>
         <h3>当前任务 · 第 {data.plan_version} 版</h3><p>{data.rationale}</p>
@@ -212,13 +204,6 @@ export default function CareerAgentPanel({token, onModelChange}: {token: string;
           </>}
         </article>)}
       </section>}
-      <details><summary>工具调用与执行记录</summary>
-        {[...data.events].reverse().filter(event => ['tool_call', 'tool_result', 'started'].includes(event.kind)).map(event => <article className="agent-event" key={event.seq}>
-          <strong>{event.kind === 'started' ? '开始本轮任务' : (tools[event.content.name] ?? event.content.name) + (event.kind === 'tool_call' ? ' · 调用' : ' · 返回')}</strong>
-          <pre>{JSON.stringify(event.content.arguments ?? event.content.result ?? event.content, null, 2)}</pre>
-        </article>)}
-        {!data.events.length && <p>开始一轮任务后，工具调用结果会显示在这里。</p>}
-      </details>
     </>}
   </Card>
 }

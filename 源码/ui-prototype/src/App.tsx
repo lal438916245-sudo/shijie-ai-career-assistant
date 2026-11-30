@@ -1,5 +1,5 @@
 import {lazy,Suspense,useEffect,useCallback,useRef,useState} from 'react'
-import {ArrowRight,ArrowUpRight,BookOpen,ChevronRight,Compass,FileCheck2,FlaskConical,HelpCircle,History,LayoutDashboard,Menu,MessageSquareText,Plus,ShieldCheck,Sparkles,Target,TrendingUp} from 'lucide-react'
+import {ArrowRight,BookOpen,ChevronRight,Compass,FileCheck2,FlaskConical,HelpCircle,History,LayoutDashboard,Menu,MessageSquareText,Plus,Target,TrendingUp} from 'lucide-react'
 import {Button} from '@/components/ui/button'
 import {Dialog,DialogContent,DialogDescription,DialogHeader,DialogTitle} from '@/components/ui/dialog'
 import {Sheet,SheetContent,SheetDescription,SheetHeader,SheetTitle} from '@/components/ui/sheet'
@@ -55,14 +55,14 @@ export default function App(){
   <div className="workspace-label">选择入口 <span>AI 求职准备助手</span></div>
   <nav aria-label="体验入口"><button className={'nav-item '+(route.entry==='demo'?'active':'')} onClick={()=>navigate('overview',{entry:'demo'})}><FileCheck2 size={18}/>查看完整案例</button><button className={'nav-item '+(route.entry==='personal'?'active':'')} onClick={()=>navigate('overview',{entry:'personal'})}><Plus size={18}/>我的求职准备</button></nav>
   <nav aria-label="主要导航"><button className={'nav-item '+(view==='overview'?'active':'')} aria-current={view==='overview'?'page':undefined} onClick={()=>navigate('overview')}><LayoutDashboard size={18}/>成长概览</button></nav>
-  <div className="nav-section-title">成长路径 <span>来源分项标注</span></div><nav aria-label="成长路径导航">{steps.filter(([target])=>route.entry==='demo'||['diagnosis','resume','scenario','records'].includes(target)).map(([target,label,Icon])=><button key={target} className={'nav-item '+(view===target?'active':'')} aria-current={view===target?'page':undefined} onClick={()=>navigate(target)}><Icon size={18}/>{label}</button>)}</nav>
-  <div className="sidebar-bottom"><div className="sidebar-note"><span className="note-spark"><Sparkles size={18}/></span><h3>每一步，都有证据。</h3><p>同一份简历与岗位，<br/>贯穿学习、验证和表达。</p><button onClick={()=>{setAbout(true);setMobile(false)}}>案例与数据说明<ArrowUpRight size={13}/></button></div><div className="local-profile"><span className="profile-avatar">CP</span><div><strong>{route.entry==='demo'?'查看完整案例':'开始动手体验'}</strong><p>{route.entry==='demo'?'固定回放 · 不调用模型':'个人资料 · AI辅助准备'}</p></div><span className="online-dot"/></div></div>
+  <div className="nav-section-title">成长路径</div><nav aria-label="成长路径导航">{steps.filter(([target])=>route.entry==='demo'||['diagnosis','resume','scenario','records'].includes(target)).map(([target,label,Icon])=><button key={target} className={'nav-item '+(view===target?'active':'')} aria-current={view===target?'page':undefined} onClick={()=>navigate(target)}><Icon size={18}/>{label}</button>)}</nav>
+  <div className="sidebar-bottom"><div className="local-profile"><span className="profile-avatar">CP</span><div><strong>{route.entry==='demo'?'查看完整案例':'开始动手体验'}</strong><p>{route.entry==='demo'?'求职准备案例':'我的求职资料'}</p></div><span className="online-dot"/></div></div>
  </>
  if(view==='welcome')return <Welcome onEnter={next=>{if(next==='new'){let saved=false;try{saved=Boolean(readEntryRegistry(localStorage,'personal').active)}catch{}navigate(saved?'overview':'new',{entry:'personal'})}else navigate(next,{entry:'demo'})}} hasDraft={false}/>
  return <PendingEditsContext.Provider value={register}><TooltipProvider>
   <a href="#main-content" className="skip-content" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus()}}>跳到页面内容</a>
   <div className="app-shell"><aside className="desktop-sidebar">{navigation}</aside><div className="app-content">
-   <header className="topbar"><div className="topbar-left"><Button className="mobile-menu-button" variant="ghost" size="icon" aria-label="打开导航菜单" onClick={()=>setMobile(true)}><Menu size={21}/></Button><span className="breadcrumb-root">拾阶</span><ChevronRight size={14}/><span>{VIEW_TITLES[view]}</span></div><div className="topbar-right"><ExperienceModeBadge mode={visibleMode}/><button className="help-button" aria-label="查看案例与数据说明" onClick={()=>setAbout(true)}><HelpCircle size={18}/></button></div></header>
+   <header className="topbar"><div className="topbar-left"><Button className="mobile-menu-button" variant="ghost" size="icon" aria-label="打开导航菜单" onClick={()=>setMobile(true)}><Menu size={21}/></Button><span className="breadcrumb-root">拾阶</span><ChevronRight size={14}/><span>{VIEW_TITLES[view]}</span></div><div className="topbar-right"><ExperienceModeBadge mode={visibleMode}/><button className="help-button" aria-label="使用帮助" onClick={()=>setAbout(true)}><HelpCircle size={18}/></button></div></header>
    <main id="main-content" tabIndex={-1} className="main-content">
     {route.archived&&<p className="workspace-notice" role="status">该历史演示已归档，已返回新的统一比赛案例。原记录没有删除。</p>}
     {route.invalid&&<p className="workspace-notice" role="status">链接暂不可用，已返回成长概览。</p>}
@@ -70,11 +70,10 @@ export default function App(){
    </main>
   </div></div>
   <Sheet open={mobile} onOpenChange={setMobile}><SheetContent side="left" className="mobile-navigation"><SheetHeader className="sr-only"><SheetTitle>比赛案例导航</SheetTitle><SheetDescription>查看当前案例的学习、考核、面试、简历及记录</SheetDescription></SheetHeader>{navigation}</SheetContent></Sheet>
-  <Dialog open={about} onOpenChange={setAbout}><DialogContent className="about-dialog"><DialogHeader><span className="dialog-hero-icon"><Compass size={27}/></span><DialogTitle>一份资料，一条完整成长路径。</DialogTitle><DialogDescription>查看完整案例与独立动手体验分别进入，资料与成绩不混用。</DialogDescription></DialogHeader>
-   <div className="about-row"><span>01</span><div><h3>查看完整案例与开始动手体验</h3><p>完整演示为只读体验：学习、日周考核、专题复测和岗位面试使用固定回放；案例中的学习、考核、对话和简历均为同一套预存示例。开始动手体验填写自己的简历和JD，创建独立会话；点击生成后由AI处理本次资料，结果保存在个人准备记录中，不借用案例成绩。</p></div></div>
-   <div className="about-row"><span>02</span><div><h3>如实说明数据来源</h3><p>原简历、JD、学习、作答、分数与面试反馈是人工准备的固定演示。完整案例用于展示流程，不代表真实用户完成了长期学习或取得了相应能力；个人体验使用真实模型生成的内容独立保存。资料链接沿用已核对目录，参考资料不作为能力证据。</p></div></div>
-   <div className="about-row"><span>03</span><div><h3>旧演示已归档</h3><p>历史四模式与旧比赛会话不再从正常入口进入，原数据和调用凭据保留归档。当前案例采用新的会话目录和浏览器列表，不迁入旧成绩。</p></div></div>
-   <div className="about-footer"><ShieldCheck size={16}/>查看历史结果不发出新模型请求、不增加费用；历史用量在真实D结果中单独展示。</div>
+  <Dialog open={about} onOpenChange={setAbout}><DialogContent className="about-dialog"><DialogHeader><span className="dialog-hero-icon"><Compass size={27}/></span><DialogTitle>如何使用拾阶</DialogTitle><DialogDescription>从简历和目标岗位开始准备。</DialogDescription></DialogHeader>
+   <div className="about-row"><span>01</span><div><h3>添加求职资料</h3><p>在“我的求职准备”填写简历和岗位JD，保存后进入成长概览。</p></div></div>
+   <div className="about-row"><span>02</span><div><h3>完成诊断、简历与面试</h3><p>查看岗位诊断，选择简历修改建议，或开始模拟面试并提交回答。</p></div></div>
+   <div className="about-row"><span>03</span><div><h3>跟进准备任务</h3><p>在成长概览设置目标、添加参考资料。完成任务或遇到困难时提交反馈，继续安排下一步。</p></div></div>
   </DialogContent></Dialog>
   <Dialog open={pending!==null} onOpenChange={open=>{if(!open)stay()}}><DialogContent className="guard-dialog"><DialogHeader><DialogTitle>还有内容没有保存。</DialogTitle><DialogDescription>先保存当前学习记录或作答草稿，再切换页面；确认离开后，未提交内容可能需要重新填写。</DialogDescription></DialogHeader><div className="guard-dialog-actions"><Button variant="outline" onClick={stay}>留在此页</Button><Button onClick={()=>{if(pending)apply(pending)}}>仍然离开<ArrowRight size={14}/></Button></div></DialogContent></Dialog>
   <Toaster theme="light" position="bottom-right" richColors closeButton/>

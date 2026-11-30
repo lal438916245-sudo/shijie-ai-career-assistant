@@ -16,7 +16,7 @@ test('published real D labels generation, simulated evidence, old usage and no n
   const {default:View}=await import(pathToFileURL(entry))
   const asset=JSON.parse(await readFile(resolve(root,'../examples/competition_case/v2/results/d-20261110.json'),'utf8'))
   const real=renderToStaticMarkup(React.createElement(View,{report:{...asset.resume.report,result_provenance:asset.provenance}}))
-  for(const s of ['真实模型结果','已核对采用','DeepSeek','deepseek-flash','4,903','固定虚构演示','不调用模型','小于 0.01 元','未提供精确值','不证明生产经验'])assert.ok(real.includes(s),s)
+  for(const s of ['真实模型结果','已核对采用','DeepSeek','deepseek-flash','4,903','固定虚构演示','小于 0.01 元','未提供精确值'])assert.ok(real.includes(s),s)
   assert.ok(!real.includes('API Key'));assert.ok(!real.includes('encrypted_key'))
   const fixed=renderToStaticMarkup(React.createElement(View,{report:{model_application:{simulated:true}}}))
   assert.ok(fixed.includes('固定演示建议'));assert.ok(!fixed.includes('真实模型结果'));assert.ok(!fixed.includes('4,903'))

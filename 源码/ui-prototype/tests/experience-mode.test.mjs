@@ -26,7 +26,7 @@ test('mode follows the current session, never configuration readiness or a previ
    [{entryMode:'personal',failed:true},'unavailable'],
    [{entryMode:'personal',data:{personal_input:{},abf:{}}},'local'],
   ])assert.equal(modeForSession(input),expected)
-  for(const [mode,text,detail] of [['case','案例回放','不调用模型'],['local','本地模拟','费用0元'],['real','真实模型','']]){
+  for(const [mode,text,detail] of [['case','完整案例',''],['local','本地模拟',''],['real','真实模型','']]){
    const html=renderToStaticMarkup(React.createElement(ExperienceModeBadge,{mode}))
    assert.match(html,/role="status"/);assert.ok(html.includes(text)&&html.includes(detail))
    assert.doesNotMatch(html,/<p[ >]|<details[ >]|按次授权|预览、授权/)

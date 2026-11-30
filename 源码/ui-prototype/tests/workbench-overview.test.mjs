@@ -53,7 +53,6 @@ test('overview recommendations follow saved learning and evidence, without decla
   assert.match(markup,/C\/E未完成不阻塞D/)
   assert.match(markup,/0 项/)
   assert.match(markup,/aria-current="step"/)
-  assert.match(markup,/不代表真实学习成效/)
   const blocked=renderToStaticMarkup(React.createElement(Overview,{data:state,records:[],recordsReady:true,date:day,blocked:true,onNavigate:()=>{}}))
   assert.equal((blocked.match(/disabled=""/g)??[]).length,8)
  }finally{await rm(temp,{recursive:true,force:true})}

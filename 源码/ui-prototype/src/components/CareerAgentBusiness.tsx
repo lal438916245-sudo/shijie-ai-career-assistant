@@ -37,7 +37,6 @@ export default function CareerAgentBusiness({business, disabled, onAnswer, onSav
       <Button disabled={disabled || !answer.trim()} onClick={async () => {
         if (await onAnswer(interview, answer)) setAnswer('')
       }}>提交回答，复盘并继续</Button>
-      <p className="wb-muted">提交后，智能体会读取真实作答、生成面试反馈，再调整后续任务。</p>
     </section>}
     {interview?.report?.model_application && <section className="agent-business">
       <h3>本轮面试复盘</h3>
