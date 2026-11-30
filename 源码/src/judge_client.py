@@ -48,5 +48,6 @@ def import_access(directory,path,*,client_factory=None,allow_local_test=False):
     sponsor['tool_calls_supported']=meta.get('tool_calls_supported',False)
     sponsor['agent_business_tools_supported']=meta.get('agent_business_tools_supported',False)
     sponsor['agent_personal_knowledge_supported']=meta.get('agent_personal_knowledge_supported',False)
+    sponsor['agent_react_supported']=meta.get('agent_react_supported',False)
     prep.install_platform(conf,token,sponsor)
     return sponsor

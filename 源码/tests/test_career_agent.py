@@ -11,6 +11,7 @@ import uuid
 
 import httpx
 import pytest
+from react_provider import react_message
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from career_agent import CareerAgent
@@ -76,10 +77,9 @@ def setup(tmp_path):
         body = json.loads(req.content)
         calls.append(deepcopy(body))
         assert req.headers['authorization'] == 'Bearer test-secret-model-key'
-        expected = 5 + bool(agent.knowledge.session(token).status()['ready_documents'])
-        assert body['tool_choice'] == 'auto' and len(body['tools']) == expected
+        assert body['tool_choice'] == 'auto' and [t['function']['name'] for t in body['tools']] == ['react_step']
         decision = decisions.pop(0)
-        return httpx.Response(200, json=reply(decision(body) if callable(decision) else decision))
+        return httpx.Response(200, json=reply(react_message(decision(body) if callable(decision) else decision, body)))
 
     model = AgentModel(tmp_path, preparation=prep,
                        client_factory=lambda: httpx.Client(transport=httpx.MockTransport(provider)))
@@ -92,7 +92,7 @@ def plan_from_context(body, title='完成一组JOIN结果核对'):
                               if m['role'] == 'tool' and 'plan_version' in m['content']))
     return tool('save_plan', {'expected_version': context['agent']['plan_version'],
         'rationale': '根据岗位要求和本次执行证据调整准备顺序。',
-        'tasks': [{'title': title, 'action': '用三行样例手算LEFT JOIN，再写查询并核对实际结果。',
+        'tasks': [{'title': title, 'action': '先画出三行数据的所有配对，不写SQL，逐行说明未匹配行。' if '先' in title else '用三行样例手算LEFT JOIN，再写查询并核对实际结果。',
                    'success_criteria': '解释未匹配行和重复键为何影响结果行数。'}]})
 
 

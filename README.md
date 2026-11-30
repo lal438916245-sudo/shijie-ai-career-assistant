@@ -6,6 +6,8 @@
 
 2026-11-30 新增个人知识库 RAG：上传资料后自动解析、保留原文位置分块、用本地中文向量模型编码并存入 Chroma。智能体可自主检索当前求职会话的资料，将返回的原文作为参考并引用来源。详见 [个人知识库使用与实现](docs/personal-knowledge.md)。
 
+2026-11-30 升级显式ReAct架构：模型提交结构化行动摘要，程序执行工具并记录观察结果；下一步必须复核最新结果后才能继续。失败或空检索需要修正行动，用户受阻后必须改变实际任务，最后结果也需复核后才能结束。页面新增“ReAct执行过程”。详见[执行架构与验证](docs/react-agent.md)。
+
 ## 界面截图
 
 ### 首页
@@ -74,12 +76,15 @@ python "源码/scripts/delivery_launcher.py" serve --offline-verification --data
 | Web 界面 | React、TypeScript、Vite、Radix UI | [源码/ui-prototype](源码/ui-prototype) |
 | 工作流与会话 | Python、SQLite、Pydantic、OpenAI 兼容 SDK | [源码/src](源码/src) |
 | 个人知识库 RAG | FastEmbed、BGE-small-zh-v1.5、ONNX Runtime CPU、Chroma、pypdf | [知识库实现](源码/src/personal_knowledge.py) |
+| 智能体编排 | 自研ReAct控制器、原生Function Calling、结构化结果复核、SQLite执行记忆 | [ReAct实现](源码/src/career_react.py) |
 | 模型网关 | Python、HTTPX、PostgreSQL | [源码/deploy/judge-gateway](源码/deploy/judge-gateway) |
 | 本地样例 | 虚构简历、JD 与案例回放 | [评委测试资料](评委测试资料)、[源码/seed](源码/seed) |
 
 代码以 [MIT 许可证](LICENSE) 发布。依赖许可见 [第三方许可](第三方许可)。
 
 ## 智能体验证
+
+ReAct升级后共35项后端回归通过，新增8项验证复核与下一行动的约束、失败动作去重、受阻任务的实际变更及结束检查点。Windows运行包通过原业务闭环、RAG和重启恢复验证；5项相关前端回归与生产构建通过。平台内置DeepSeek使用合成资料完成原文未命中后的结果复核、RAG检索及任务规划，共7次请求、0.085718元，期间2次不合规动作提交被拦截后修正。详见[ReAct验证记录](docs/react-agent.md)。
 
 2026-11-30新增7项知识库回归通过（连同原有20项共27项），Windows包及浏览器验证文件上传、自动解析/向量化、语义检索、原文引用、更新去重、删除和会话隔离。平台内置DeepSeek使用合成笔记完成自主检索、引用独有字段和值、保存任务，共4次模型请求，记账0.033660元；原42次账本保留。新增前端接口测试与生产构建通过。个人知识库详见[实现与验证说明](docs/personal-knowledge.md)。
 

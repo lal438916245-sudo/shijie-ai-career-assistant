@@ -23,6 +23,7 @@ from model_preparation import DEFAULT, PreparationError
 from workbench_abf import FixedABFTransport
 from ced_contracts import fixed_output
 from test_career_agent import TestVault, tool, reply, request, plan_from_context
+from react_provider import react_message
 
 
 def wait(agent, token, run_id):
@@ -75,9 +76,9 @@ def business(tmp_path):
         assert http_request.headers['authorization'] == 'Bearer synthetic-business-key'
         body = json.loads(http_request.content)
         agent_calls.append(deepcopy(body))
-        assert len(body['tools']) == 9
+        assert [t['function']['name'] for t in body['tools']] == ['react_step']
         decision = decisions.pop(0)
-        return httpx.Response(200, json=reply(decision(body) if callable(decision) else decision))
+        return httpx.Response(200, json=reply(react_message(decision(body) if callable(decision) else decision, body)))
 
     model = AgentModel(tmp_path, preparation=prep,
         client_factory=lambda: httpx.Client(transport=httpx.MockTransport(agent_provider)))
@@ -86,11 +87,7 @@ def business(tmp_path):
 
 
 def workflow(agent, token, decisions):
-    def business_tools(_body):
-        calls = [tool(name, {})['tool_calls'][0] for name in
-                 ('diagnose_job', 'optimize_resume', 'start_mock_interview')]
-        return {'role': 'assistant', 'content': None, 'tool_calls': calls}
-    decisions.extend([tool('read_context', {}), business_tools,
+    decisions.extend([tool('read_context', {}), tool('diagnose_job', {}), tool('optimize_resume', {}), tool('start_mock_interview', {}),
                       plan_from_context, {'role': 'assistant', 'content': '诊断和简历草稿已生成，请回答面试问题。'}])
     body = request()
     agent.start(token, body)
@@ -135,7 +132,7 @@ def test_diagnosis_resume_interview_then_real_answer_review_and_replanning(busin
     turns = agent.workbench.interview(token, iid)['interview']['turns']
     assert [t['text'] for t in turns if t['role'] == 'user'] == [answer['answer']]
     agent.answer_interview(token, answer)
-    assert len(sdk) == 4 and len(native) == 11
+    assert len(sdk) == 4 and len(native) == 13
     restored = CareerAgent(agent.workbench, model=agent.model, enabled=True).snapshot(token)
     assert restored['business']['interview']['report']['model_application']
     assert restored['tasks'] == state['tasks']

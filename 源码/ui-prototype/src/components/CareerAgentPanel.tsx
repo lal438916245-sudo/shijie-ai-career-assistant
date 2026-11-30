@@ -6,14 +6,15 @@ import {Textarea} from './ui/textarea'
 import {agentRequest} from '@/lib/career-agent-api.mjs'
 import CareerAgentBusiness from './CareerAgentBusiness'
 import PersonalKnowledgePanel from './PersonalKnowledgePanel'
+import ReActTrace from './ReActTrace'
 import './career-agent.css'
 
 type Task = {task_id: string; title: string; action: string; success_criteria: string; status: string; result: string}
 type Run = {run_id: string; status: string; summary: string; error: string; held_micro_cny: number}
 type State = {
   enabled: boolean; plan_version: number; rationale: string; tasks: Task[]; runs: Run[]; business: any; knowledge: any; knowledge_citations: any[]
-  events: {seq: number; kind: string; content: any}[]
-  model: {configured: boolean; revision: number; base_url: string; model: string; input_price: number | null; output_price: number | null; source: string; platform_available: boolean; user_key_saved: boolean; tools_supported: boolean; business_tools_supported: boolean}
+  events: {seq: number; kind: string; content: any}[]; react: {protocol: string; trace: any[]}
+  model: {configured: boolean; revision: number; base_url: string; model: string; input_price: number | null; output_price: number | null; source: string; platform_available: boolean; user_key_saved: boolean; tools_supported: boolean; business_tools_supported: boolean; react_supported: boolean}
 }
 const statuses: Record<string, string> = {
   running: '正在执行', cancel_requested: '正在停止', waiting_user: '等待你执行任务',
@@ -159,7 +160,7 @@ export default function CareerAgentPanel({token, onModelChange}: {token: string;
 
   return <Card className="multi-card career-agent">
     <h2>求职准备智能体</h2>
-    <p>根据目标调用岗位诊断、简历优化与模拟面试，并依据真实执行结果调整后续任务。</p>
+    <p>通过 ReAct 循环调用业务工具与个人知识库，复核每一步的真实执行结果，再调整行动和后续任务。</p>
     {error && <p role="alert" className="multi-error">{error}</p>}
     {!data ? <p role="status">正在读取智能体状态…</p> : <>
       <h3>全平台模型连接</h3>
@@ -180,12 +181,13 @@ export default function CareerAgentPanel({token, onModelChange}: {token: string;
       {!data.enabled && <p role="status">当前处于离线模式，请通过“智能体启动.cmd”进入联网智能体。</p>}
       {data.model.configured&&!data.model.tools_supported&&<p role="status">平台网关的智能体连接待升级。可先使用诊断、简历和面试，或填写自己的API用于全部功能。</p>}
       {data.model.tools_supported&&!data.model.business_tools_supported&&<p role="status">当前连接可规划任务，业务工具需要更新平台连接。重新启动后读取最新能力，或使用自己的API。</p>}
+      {data.model.configured&&!data.model.react_supported&&<p role="status">当前平台连接尚未开放ReAct协议，请重新启动读取最新能力，或使用自己的API。</p>}
       <PersonalKnowledgePanel token={token} initial={data.knowledge} citations={data.knowledge_citations}
         running={running} onChange={knowledge => setData(old => old ? {...old, knowledge} : old)}/>
       <label>本轮目标<Textarea value={goal} maxLength={1800} disabled={running} onChange={e => setGoal(e.target.value)}/></label>
       <div className="agent-run-controls">
         <label>本轮费用上限（元）<Input type="number" min="0.01" max="2" step="0.01" value={budget} disabled={running} onChange={e => setBudget(e.target.value)}/></label>
-        <Button disabled={busy || running || !data.enabled || !data.model.configured || !data.model.tools_supported || goal.trim().length < 2} onClick={() => run()}>开始自主准备</Button>
+        <Button disabled={busy || running || !data.enabled || !data.model.configured || !data.model.tools_supported || !data.model.react_supported || goal.trim().length < 2} onClick={() => run()}>开始自主准备</Button>
         {running && latest && <Button variant="outline" disabled={busy || latest.status === 'cancel_requested'} onClick={() => send('agent-cancel', {run_id: latest.run_id})}>停止本轮</Button>}
       </div>
       {latest && <section aria-live="polite">
@@ -193,6 +195,7 @@ export default function CareerAgentPanel({token, onModelChange}: {token: string;
         {latest.error && <p role="alert">{latest.error}</p>}
         {latest.summary && <p className="agent-preserve">{latest.summary}</p>}
       </section>}
+      <ReActTrace trace={data.react?.trace ?? []} runId={latest?.run_id} toolNames={tools}/>
       <CareerAgentBusiness business={data.business} disabled={busy || running} onAnswer={answerInterview} onSave={saveResume}/>
       {data.tasks.length > 0 && <section>
         <h3>当前任务 · 第 {data.plan_version} 版</h3><p>{data.rationale}</p>

@@ -25,6 +25,7 @@ class AgentModel:
                 'platform_available': status.get('platform_available',False),
                 'user_key_saved': status.get('user_key_saved',True),
                 'tools_supported': status.get('tools_supported',True),
+                'react_supported': status.get('react_supported',True),
                 'business_tools_supported': status.get('business_tools_supported',True),
                 'knowledge_tools_supported': status.get('knowledge_tools_supported',True)}
 

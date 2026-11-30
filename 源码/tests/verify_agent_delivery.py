@@ -15,6 +15,7 @@ import time
 import uuid
 import sys
 from contextlib import closing
+from react_provider import react_message, action_names
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
@@ -54,11 +55,10 @@ class Provider(BaseHTTPRequestHandler):
             result = {'choices': [{'index': 0, 'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': content}}],
                       'usage': {'prompt_tokens': 100, 'completion_tokens': 100, 'total_tokens': 200}}
             return self.respond(result)
-        assert len(body['tools']) == (10 if Provider.knowledge_mode else 9)
+        assert [t['function']['name'] for t in body['tools']] == ['react_step']
         user = json.loads(body['messages'][1]['content'])
         observations = [json.loads(m['content']) for m in body['messages'] if m['role'] == 'tool']
-        names = [m['tool_calls'][0]['function']['name'] for m in body['messages']
-                 if m['role'] == 'assistant' and m.get('tool_calls')]
+        names = action_names(body)
         if Provider.business_mode:
             answer = user.get('latest_interview_answer')
             if not observations:
@@ -96,7 +96,7 @@ class Provider(BaseHTTPRequestHandler):
             name, arguments = 'save_plan', {'expected_version': context['agent']['plan_version'],
                 'rationale': '依据用户受阻反馈拆分前置任务。' if user['latest_user_feedback'] else '依据岗位要求先验证JOIN基础。',
                 'tasks': [{'title': '先练习手工逐行配对' if user['latest_user_feedback'] else '核对JOIN结果',
-                           'action': '画出三行测试数据的配对结果，再核对LEFT JOIN输出。',
+                           'action': '先画出三行数据的配对，不写SQL，逐行解释未匹配行。' if user['latest_user_feedback'] else '画出三行测试数据的配对结果，再核对LEFT JOIN输出。',
                            'success_criteria': '能解释重复键和未匹配行的处理。'}]}
         else:
             name, arguments = None, None
@@ -106,7 +106,8 @@ class Provider(BaseHTTPRequestHandler):
                  'function': {'name': name, 'arguments': json.dumps(arguments, ensure_ascii=False)}}]}
         else:
             message = {'role': 'assistant', 'content': '已保存计划，请执行并反馈。' + (f'青竹重试应复用业务请求号 [{Provider.knowledge_source}]。' if Provider.knowledge_mode else '')}
-        result = {'choices': [{'message': message, 'finish_reason': 'tool_calls' if name else 'stop'}],
+        message = react_message(message, body)
+        result = {'choices': [{'message': message, 'finish_reason': 'tool_calls'}],
                   'usage': {'prompt_tokens': 600, 'completion_tokens': 100, 'total_tokens': 700}}
         self.respond(result)
 
@@ -220,6 +221,9 @@ def main(executable, business_mode=False, preview_stop_file=None, knowledge_mode
                      'budget_micro_cny': 500000, 'feedback': None}
             api('agent-run', first)
             state = wait_for_run()
+            assert state['react']['protocol'] == 'react-v1'
+            assert any(e['kind'] == 'react_reflection' for e in state['react']['trace'])
+            assert any(e['kind'] == 'react_completed' for e in state['react']['trace'])
             if knowledge_mode: assert state['knowledge_citations'][0]['cited']
             assert state['tasks'][0]['title'] == ('完成本轮模拟面试' if business_mode else '核对JOIN结果')
             calls = Provider.requests
